@@ -10,3 +10,5 @@ public class BankRestApplication {
 		SpringApplication.run(BankRestApplication.class, args);
 	}
 }
+
+//Mercure software developer: tatyoko28@gmail.com
