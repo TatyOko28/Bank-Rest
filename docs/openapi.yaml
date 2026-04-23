@@ -1,0 +1,69 @@
+openapi: 3.0.3
+info:
+  title: Bank REST API
+  version: 1.0.0
+  description: API for banking cards management with JWT authentication
+
+servers:
+  - url: http://localhost:8080
+
+tags:
+  - name: Auth
+  - name: Admin Users
+  - name: Admin Cards
+  - name: User Cards
+  - name: Transfers
+
+paths:
+  /api/auth/login:
+    post:
+      tags:
+        - Auth
+      summary: Login and get JWT token
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: Successful authentication
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+        '401':
+          description: Invalid credentials
+
+components:
+  schemas:
+    LoginRequest:
+      type: object
+      required:
+        - username
+        - password
+      properties:
+        username:
+          type: string
+          example: admin
+        password:
+          type: string
+          example: admin123
+
+    AuthResponse:
+      type: object
+      properties:
+        accessToken:
+          type: string
+        tokenType:
+          type: string
+          example: Bearer
+        userId:
+          type: integer
+          format: int64
+        username:
+          type: string
+        role:
+          type: string
+          example: ADMIN

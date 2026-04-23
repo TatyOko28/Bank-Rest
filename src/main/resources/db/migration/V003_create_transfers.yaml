@@ -1,0 +1,82 @@
+databaseChangeLog:
+  - changeSet:
+      id: V003-create-transfers
+      author: mercure
+      changes:
+        - createTable:
+            tableName: transfers
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    primaryKeyName: pk_transfers
+                    nullable: false
+
+              - column:
+                  name: from_card_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: to_card_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: amount
+                  type: DECIMAL(19,2)
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
+
+        - addForeignKeyConstraint:
+            baseTableName: transfers
+            baseColumnNames: from_card_id
+            constraintName: fk_transfers_from_card
+            referencedTableName: cards
+            referencedColumnNames: id
+            onDelete: RESTRICT
+
+        - addForeignKeyConstraint:
+            baseTableName: transfers
+            baseColumnNames: to_card_id
+            constraintName: fk_transfers_to_card
+            referencedTableName: cards
+            referencedColumnNames: id
+            onDelete: RESTRICT
+
+        - sql:
+            sql: >
+              ALTER TABLE transfers
+              ADD CONSTRAINT chk_transfers_amount_positive
+              CHECK (amount > 0);
+
+        - createIndex:
+            tableName: transfers
+            indexName: idx_transfers_from_card_id
+            columns:
+              - column:
+                  name: from_card_id
+
+        - createIndex:
+            tableName: transfers
+            indexName: idx_transfers_to_card_id
+            columns:
+              - column:
+                  name: to_card_id

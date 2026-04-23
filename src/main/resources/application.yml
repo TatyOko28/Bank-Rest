@@ -1,0 +1,63 @@
+# application.yml
+spring:
+  application:
+    name: bank-rest
+
+  profiles:
+    active: dev
+
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/bank_db}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+  liquibase:
+    enabled: true
+    change-log: classpath:/db/migration/db.changelog-master.yaml
+
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+server:
+  port: ${SERVER_PORT:8080}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:VGhpc0lzQVNlY3VyZUJhc2U2NEtleUZvckpXVEZvclRlc3RpbmdPbmx5MTIzNDU2}
+    expiration: ${JWT_EXPIRATION:86400000}
+
+  card:
+    secret: ${CARD_SECRET:12345678901234567890123456789012}
+    salt: ${CARD_SALT:deadbeefcafebabe}
+
+logging:
+  level:
+    org.springframework.security: INFO
+    liquibase: INFO

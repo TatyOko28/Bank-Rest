@@ -1,0 +1,11 @@
+databaseChangeLog:
+  - include:
+      file: classpath:/db/migration/V001_create_users.yaml
+  - include:
+      file: classpath:/db/migration/V002_create_cards.yaml
+  - include:
+      file: classpath:/db/migration/V003_create_transfers.yaml
+  - include:
+      file: classpath:/db/migration/V004_create_card_block_requests.yaml
+  - include:
+      file: classpath:/db/migration/V005_insert_default_admin.yaml
