@@ -5,8 +5,10 @@ import com.makc.bankrest.card.dto.UpdateCardStatusRequest;
 import com.makc.bankrest.card.entity.Card;
 import com.makc.bankrest.card.mapper.CardMapper;
 import com.makc.bankrest.card.repository.CardRepository;
+import com.makc.bankrest.card.service.impl.CardServiceImpl;
 import com.makc.bankrest.common.enums.CardStatus;
 import com.makc.bankrest.common.enums.Role;
+import com.makc.bankrest.common.exception.CardExpiredException;
 import com.makc.bankrest.user.entity.User;
 import com.makc.bankrest.user.repository.UserRepository;
 import org.junit.jupiter.api.BeforeEach;
@@ -38,7 +40,7 @@ class CardServiceTest {
 
     private CardSecurityService cardSecurityService;
 
-    private CardService cardService;
+    private CardServiceImpl cardService;;
 
     @BeforeEach
     void setUp() {
@@ -47,7 +49,7 @@ class CardServiceTest {
                 "deadbeefcafebabe"
         );
 
-        cardService = new CardService(
+        cardService = new CardServiceImpl(
                 cardRepository,
                 userRepository,
                 cardMapper,
@@ -139,8 +141,8 @@ class CardServiceTest {
 
         when(cardRepository.findById(2L)).thenReturn(Optional.of(card));
 
-        IllegalStateException exception =
-                assertThrows(IllegalStateException.class, () -> cardService.activateCard(2L));
+        CardExpiredException exception =
+                assertThrows(CardExpiredException.class, () -> cardService.activateCard(2L));
 
         assertEquals("Expired card cannot be activated", exception.getMessage());
         assertEquals(CardStatus.EXPIRED, card.getStatus());

@@ -2,12 +2,15 @@ package com.makc.bankrest.transfer.service;
 
 import com.makc.bankrest.card.entity.Card;
 import com.makc.bankrest.card.service.CardService;
+import com.makc.bankrest.card.service.impl.CardServiceImpl;
 import com.makc.bankrest.common.enums.CardStatus;
+import com.makc.bankrest.common.exception.BusinessException;
 import com.makc.bankrest.common.exception.InsufficientBalanceException;
 import com.makc.bankrest.transfer.dto.TransferRequest;
 import com.makc.bankrest.transfer.entity.Transfer;
 import com.makc.bankrest.transfer.mapper.TransferMapper;
 import com.makc.bankrest.transfer.repository.TransferRepository;
+import com.makc.bankrest.transfer.service.impl.TransferServiceImpl;
 import com.makc.bankrest.user.entity.User;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -30,10 +33,10 @@ class TransferServiceTest {
     private TransferMapper transferMapper;
 
     @Mock
-    private CardService cardService;
+    private CardServiceImpl cardService;
 
     @InjectMocks
-    private TransferService transferService;
+    private TransferServiceImpl transferService;
 
     @Test
     void transferBetweenOwnCards_shouldTransferSuccessfully() {
@@ -86,11 +89,12 @@ class TransferServiceTest {
         request.setToCardId(1L);
         request.setAmount(BigDecimal.valueOf(100));
 
-        IllegalArgumentException exception =
-                assertThrows(IllegalArgumentException.class,
-                        () -> transferService.transferBetweenOwnCards(request, 1L));
+        BusinessException ex =
+                assertThrows(BusinessException.class, () -> {
+                    transferService.transferBetweenOwnCards(request, 1L);
+                });
 
-        assertEquals("Source and destination cards must be different", exception.getMessage());
+        assertEquals("Source and destination cards must be different", ex.getMessage());
     }
 
     @Test

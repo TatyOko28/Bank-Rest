@@ -3,6 +3,7 @@ package com.makc.bankrest.auth.service;
 import com.makc.bankrest.auth.dto.AuthResponse;
 import com.makc.bankrest.auth.dto.LoginRequest;
 import com.makc.bankrest.auth.dto.RegisterRequest;
+import com.makc.bankrest.auth.service.impl.AuthServiceImpl;
 import com.makc.bankrest.common.enums.Role;
 import com.makc.bankrest.security.JwtService;
 import com.makc.bankrest.user.entity.User;
@@ -36,7 +37,7 @@ class AuthServiceTest {
     private PasswordEncoder passwordEncoder;
 
     @InjectMocks
-    private AuthService authService;
+    private AuthServiceImpl authService;
 
     @Test
     void login_shouldReturnAuthResponse_whenCredentialsAreValid() {
